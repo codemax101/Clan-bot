@@ -5,7 +5,7 @@ import time
 import logging
 import asyncio
 import sqlite3
-
+import webserver
 import discord
 from discord import app_commands
 from dotenv import load_dotenv
@@ -1202,7 +1202,11 @@ async def on_error(
             ephemeral=True
         )
 
+webserver.keep_alive()
 
+if __name__ == "__main__":
+    print("Starting Clan Bot...")
+    bot.run(os.getenv("DISCORD_TOKEN"))
 # ================= START BOT =================
 
 if __name__ == "__main__":
